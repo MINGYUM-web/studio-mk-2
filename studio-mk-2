@@ -1,3 +1,4 @@
+cat > /mnt/user-data/outputs/studio-mk.html << 'HTMLEOF'
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -10,122 +11,122 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css" />
 <style>
   :root {
-    --color-bg: #F5F5F5;
-    --color-surface: #FFFFFF;
-    --color-border: #E0E0E0;
-    --color-border-light: #F0F0F0;
-    --color-text-primary: #111111;
-    --color-text-secondary: #555555;
-    --color-text-tertiary: #999999;
-    --color-green: #1D9E75;
-    --color-green-dark: #0F6E56;
-    --color-green-bg: #E1F5EE;
-    --color-red: #E24B4A;
-    --color-red-dark: #A32D2D;
-    --color-red-bg: #FCEBEB;
-    --color-purple: #534AB7;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
+    --green: #1D9E75; --green-dark: #0F6E56; --green-bg: #E1F5EE;
+    --red: #E24B4A; --red-dark: #A32D2D; --red-bg: #FCEBEB;
+    --purple: #534AB7;
+    --bg: #F2F2F7; --surface: #FFFFFF;
+    --border: #DEDEDE; --border-light: #F0F0F0;
+    --t1: #111111; --t2: #444444; --t3: #999999;
+    --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
     --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: var(--font); background: var(--color-bg); min-height: 100vh; }
-  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--color-bg); }
+  body { font-family: var(--font); background: var(--bg); min-height: 100vh; }
+  .app { max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--bg); }
   .screen { display: none; flex-direction: column; min-height: 100vh; }
   .screen.active { display: flex; }
 
-  .top-bar { background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding: 14px 16px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10; }
-  .top-bar h2 { font-size: 17px; font-weight: 600; color: #111111; }
-  .icon-btn { background: none; border: none; cursor: pointer; color: #444444; font-size: 24px; padding: 2px; line-height: 1; display: flex; align-items: center; }
+  /* top bar */
+  .top-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10; }
+  .top-bar h2 { font-size: 17px; font-weight: 600; color: var(--t1); }
+  .icon-btn { background: none; border: none; cursor: pointer; padding: 4px; line-height: 1; display: flex; align-items: center; color: var(--t1); font-size: 24px; }
   .ml-auto { margin-left: auto; }
 
-  #screen-login { padding: 0 24px 40px; justify-content: center; background: var(--color-surface); }
-  .login-logo { text-align: center; margin-bottom: 40px; margin-top: 60px; }
-  .logo-icon { width: 72px; height: 72px; border-radius: 20px; background: var(--color-green); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 4px 16px rgba(29,158,117,0.3); }
-  .logo-icon i { color: #ffffff !important; font-size: 36px; }
-  .login-logo h1 { font-size: 24px; font-weight: 700; color: #111111; letter-spacing: -0.5px; }
-  .login-logo p { font-size: 14px; color: #555555; margin-top: 4px; }
-  .field-label { font-size: 13px; font-weight: 500; color: #555555; margin-bottom: 8px; display: block; }
-  .pin-input { width: 100%; padding: 14px; font-size: 26px; letter-spacing: 12px; text-align: center; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); color: #111111; margin-bottom: 12px; outline: none; }
-  .pin-input:focus { border-color: var(--color-green); }
-  .btn-primary { width: 100%; padding: 15px; background: var(--color-green); color: #ffffff; border: none; border-radius: var(--radius-md); font-size: 16px; font-weight: 600; cursor: pointer; }
+  /* login */
+  #screen-login { padding: 0 24px 40px; justify-content: center; background: var(--surface); }
+  .login-logo { text-align: center; margin: 60px 0 40px; }
+  .logo-icon { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .logo-icon i { font-size: 38px; }
+  .login-logo h1 { font-size: 24px; font-weight: 700; color: var(--t1); letter-spacing: -0.5px; }
+  .login-logo p { font-size: 14px; color: var(--t2); margin-top: 4px; }
+  .field-label { font-size: 13px; font-weight: 500; color: var(--t2); margin-bottom: 8px; display: block; }
+  .pin-input { width: 100%; padding: 14px; font-size: 26px; letter-spacing: 12px; text-align: center; border: 1.5px solid var(--border); border-radius: var(--r-md); background: var(--bg); color: var(--t1); margin-bottom: 12px; outline: none; }
+  .pin-input:focus { border-color: var(--green); }
+  .btn-primary { width: 100%; padding: 15px; background: var(--green); color: #fff; border: none; border-radius: var(--r-md); font-size: 16px; font-weight: 600; cursor: pointer; }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-secondary { width: 100%; padding: 14px; background: none; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); font-size: 15px; font-weight: 500; color: #555555; cursor: pointer; margin-top: 10px; }
-  .error-msg { font-size: 13px; color: var(--color-red-dark); text-align: center; margin-top: 8px; min-height: 20px; }
-  .success-msg { font-size: 13px; color: var(--color-green-dark); text-align: center; margin-top: 8px; min-height: 20px; }
-  .instr-link { display: block; text-align: center; margin-top: 28px; background: none; border: none; font-size: 13px; color: #999999; cursor: pointer; padding: 4px; }
+  .btn-secondary { width: 100%; padding: 14px; background: none; border: 1.5px solid var(--border); border-radius: var(--r-md); font-size: 15px; font-weight: 500; color: var(--t2); cursor: pointer; margin-top: 10px; }
+  .error-msg { font-size: 13px; color: var(--red-dark); text-align: center; margin-top: 8px; min-height: 20px; }
+  .success-msg { font-size: 13px; color: var(--green-dark); text-align: center; margin-top: 8px; min-height: 20px; }
+  .instr-link { display: block; text-align: center; margin-top: 28px; background: none; border: none; font-size: 13px; color: var(--t3); cursor: pointer; padding: 4px; }
 
-  #screen-change-pin { background: var(--color-surface); }
+  /* change pin */
+  #screen-change-pin { background: var(--surface); }
   .change-body { flex: 1; padding: 32px 24px 40px; display: flex; flex-direction: column; justify-content: center; }
-  .change-body h2 { font-size: 20px; font-weight: 700; color: #111111; margin-bottom: 6px; }
-  .change-body p { font-size: 14px; color: #555555; margin-bottom: 28px; line-height: 1.5; }
+  .change-body h2 { font-size: 20px; font-weight: 700; color: var(--t1); margin-bottom: 6px; }
+  .change-body p { font-size: 14px; color: var(--t2); margin-bottom: 28px; line-height: 1.5; }
   .field-group { margin-bottom: 16px; }
 
-  #screen-practice { background: var(--color-bg); }
-  .practice-header { background: var(--color-surface); padding: 16px; border-bottom: 1px solid var(--color-border); }
+  /* practice */
+  #screen-practice { background: var(--bg); }
+  .practice-header { background: var(--surface); padding: 16px; border-bottom: 1px solid var(--border); }
   .student-info-row { display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--color-green-bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: var(--color-green-dark); flex-shrink: 0; }
-  .student-name { font-size: 16px; font-weight: 600; color: #111111; }
+  .avatar { border-radius: 50%; background: var(--green-bg); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--green-dark); flex-shrink: 0; }
+  .student-name { font-size: 16px; font-weight: 600; color: var(--t1); }
   .status-badge { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
-  .badge-idle { background: var(--color-bg); color: #555555; }
-  .badge-on { background: var(--color-green-bg); color: var(--color-green-dark); }
-  .card { background: var(--color-surface); margin: 12px 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); padding: 20px 16px; }
-  .timer-label { font-size: 11px; color: #999999; letter-spacing: 1.5px; text-transform: uppercase; text-align: center; margin-bottom: 10px; }
-  .timer-display { font-size: 56px; font-weight: 600; color: #111111; font-variant-numeric: tabular-nums; letter-spacing: -2px; text-align: center; transition: color 0.3s; }
-  .timer-display.running { color: var(--color-green); }
-  .big-btn { display: block; width: calc(100% - 32px); margin: 0 16px; padding: 16px; border: none; border-radius: var(--radius-md); font-size: 17px; font-weight: 600; cursor: pointer; }
-  .big-btn-green { background: var(--color-green); color: #ffffff; }
-  .big-btn-pause { background: var(--color-surface); color: var(--color-red); border: 2px solid var(--color-red); }
-  .big-btn-red { background: var(--color-red); color: #ffffff; }
-  .big-btn:disabled { background: var(--color-bg); color: #999999; cursor: not-allowed; border: none; }
-  .rec-title { font-size: 13px; font-weight: 600; color: #555555; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-  .rec-counter { margin-left: auto; font-size: 13px; font-weight: 700; color: #999999; }
-  .rec-counter.done { color: var(--color-green); }
-  .rec-btn { width: 100%; padding: 14px; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); color: #111111; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .badge-idle { background: var(--bg); color: var(--t2); }
+  .badge-on { background: var(--green-bg); color: var(--green-dark); }
+  .card { background: var(--surface); margin: 12px 16px; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 20px 16px; }
+  .timer-label { font-size: 11px; color: var(--t3); letter-spacing: 1.5px; text-transform: uppercase; text-align: center; margin-bottom: 10px; }
+  .timer-display { font-size: 56px; font-weight: 600; color: var(--t1); font-variant-numeric: tabular-nums; letter-spacing: -2px; text-align: center; transition: color 0.3s; }
+  .timer-display.running { color: var(--green); }
+  .big-btn { display: block; width: calc(100% - 32px); margin: 0 16px; padding: 16px; border: none; border-radius: var(--r-md); font-size: 17px; font-weight: 600; cursor: pointer; }
+  .big-btn-green { background: var(--green); color: #fff; }
+  .big-btn-pause { background: var(--surface); color: var(--red); border: 2px solid var(--red); }
+  .big-btn-red { background: var(--red); color: #fff; }
+  .big-btn:disabled { background: var(--bg); color: var(--t3); cursor: not-allowed; border: none; }
+  .rec-title { font-size: 13px; font-weight: 600; color: var(--t2); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+  .rec-counter { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--t3); }
+  .rec-counter.done { color: var(--green); }
+  .rec-btn { width: 100%; padding: 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); background: var(--bg); color: var(--t1); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .rec-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .rec-btn.recording { background: var(--color-red-bg); border-color: var(--color-red); color: var(--color-red-dark); }
+  .rec-btn.recording { background: var(--red-bg); border-color: var(--red); color: var(--red-dark); }
   .rec-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .rec-item { background: var(--color-green-bg); border-radius: var(--radius-md); padding: 12px; }
-  .rec-item-top { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--color-green-dark); margin-bottom: 8px; }
+  .rec-item { background: var(--green-bg); border-radius: var(--r-md); padding: 12px; }
+  .rec-item-top { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--green-dark); margin-bottom: 8px; }
   .rec-item-actions { display: flex; gap: 8px; }
-  .rec-play-btn { flex: 1; padding: 8px 12px; background: #ffffff; border: 1px solid #A8D9C8; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: var(--color-green-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
-  .rec-dl-btn { flex: 1; padding: 8px 12px; background: var(--color-green); border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .rec-play-btn { flex: 1; padding: 8px 12px; background: #fff; border: 1px solid #A8D9C8; border-radius: var(--r-sm); font-size: 13px; font-weight: 600; color: var(--green-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .rec-dl-btn { flex: 1; padding: 8px 12px; background: var(--green); border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 600; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+  .rec-dl-btn.downloaded { background: var(--green-dark); }
   audio { width: 100%; margin-top: 8px; height: 36px; display: none; }
-  .mic-notice { font-size: 12px; color: #999999; text-align: center; padding: 6px 16px 0; }
+  .mic-notice { font-size: 12px; color: var(--t3); text-align: center; padding: 6px 16px 0; }
+  .dl-warning { font-size: 13px; color: var(--red-dark); background: var(--red-bg); border-radius: var(--r-md); padding: 10px 14px; margin: 8px 16px 0; text-align: center; display: none; }
 
-  #screen-instr-login { padding: 0 24px 40px; justify-content: center; background: var(--color-surface); }
-  #screen-instructor { background: var(--color-bg); }
+  /* instr login */
+  #screen-instr-login { padding: 0 24px 40px; justify-content: center; background: var(--surface); }
+
+  /* dashboard */
+  #screen-instructor { background: var(--bg); }
   .tab-row { display: flex; gap: 8px; padding: 12px 16px 0; }
-  .tab-btn { flex: 1; padding: 10px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--color-border); background: var(--color-bg); color: #555555; }
-  .tab-btn.active { background: var(--color-green); color: #ffffff; border-color: var(--color-green); }
+  .tab-btn { flex: 1; padding: 10px; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg); color: var(--t2); }
+  .tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
   .dashboard-list { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .d-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px; }
+  .d-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px; }
   .d-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .d-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .stat-box { background: var(--color-bg); border-radius: var(--radius-md); padding: 12px; }
-  .stat-label { font-size: 11px; color: #999999; margin-bottom: 4px; font-weight: 500; }
-  .stat-val { font-size: 20px; font-weight: 700; color: #111111; }
+  .stat-box { background: var(--bg); border-radius: var(--r-md); padding: 12px; }
+  .stat-label { font-size: 11px; color: var(--t3); margin-bottom: 4px; font-weight: 500; }
+  .stat-val { font-size: 20px; font-weight: 700; color: var(--t1); }
 
-  #screen-settings { background: var(--color-bg); }
-  .settings-card { background: var(--color-surface); margin: 12px 16px; border-radius: var(--radius-lg); border: 1px solid var(--color-border); padding: 16px; }
-  .settings-card h3 { font-size: 12px; font-weight: 700; color: #999999; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .student-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--color-border-light); }
+  /* settings */
+  #screen-settings { background: var(--bg); }
+  .settings-card { background: var(--surface); margin: 12px 16px; border-radius: var(--r-lg); border: 1px solid var(--border); padding: 16px; }
+  .settings-card h3 { font-size: 12px; font-weight: 700; color: var(--t3); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .student-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border-light); }
   .student-row:last-child { border-bottom: none; }
   .s-row-info { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
-  .s-row-name { font-size: 14px; font-weight: 600; color: #111111; }
-  .s-pin-input { width: 90px; padding: 8px 10px; font-size: 14px; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: #111111; text-align: center; outline: none; }
-  .s-save-btn { padding: 8px 12px; background: var(--color-green); color: #ffffff; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .s-del-btn { background: none; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 7px 9px; cursor: pointer; color: var(--color-red-dark); font-size: 16px; display: flex; align-items: center; }
-  .add-form { margin-top: 14px; border-top: 1px solid var(--color-border-light); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .add-form-title { font-size: 12px; color: #999999; font-weight: 500; }
+  .s-row-name { font-size: 14px; font-weight: 600; color: var(--t1); }
+  .s-pin-input { width: 90px; padding: 8px 10px; font-size: 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--bg); color: var(--t1); text-align: center; outline: none; }
+  .s-save-btn { padding: 8px 12px; background: var(--green); color: #fff; border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .s-del-btn { background: none; border: 1.5px solid var(--border); border-radius: var(--r-sm); padding: 7px 9px; cursor: pointer; color: var(--red-dark); font-size: 16px; display: flex; align-items: center; }
+  .add-form { margin-top: 14px; border-top: 1px solid var(--border-light); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .add-form-title { font-size: 12px; color: var(--t3); font-weight: 500; }
   .add-row { display: flex; gap: 8px; }
-  .add-input { flex: 1; padding: 10px 12px; font-size: 14px; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: #111111; min-width: 0; outline: none; }
-  .add-btn { padding: 10px 14px; background: var(--color-green); color: #ffffff; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .add-input { flex: 1; padding: 10px 12px; font-size: 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--bg); color: var(--t1); min-width: 0; outline: none; }
+  .add-btn { padding: 10px 14px; background: var(--green); color: #fff; border: none; border-radius: var(--r-sm); font-size: 13px; font-weight: 600; cursor: pointer; }
   .add-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .settings-ok { font-size: 13px; color: var(--color-green-dark); margin-top: 8px; min-height: 18px; font-weight: 500; }
+  .settings-ok { font-size: 13px; color: var(--green-dark); margin-top: 8px; min-height: 18px; font-weight: 500; }
   .instr-code-row { display: flex; gap: 8px; align-items: center; }
-  .instr-code-input { flex: 1; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: #111111; letter-spacing: 4px; text-align: center; outline: none; }
+  .instr-code-input { flex: 1; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--bg); color: var(--t1); letter-spacing: 4px; text-align: center; outline: none; }
 </style>
 </head>
 <body>
@@ -134,7 +135,9 @@
 <!-- 홈 -->
 <div id="screen-login" class="screen active">
   <div class="login-logo">
-    <div class="logo-icon"><i class="ti ti-microphone" style="color:#ffffff;"></i></div>
+    <div class="logo-icon" style="background:var(--green);">
+      <i class="ti ti-microphone" style="color:#fff;"></i>
+    </div>
     <h1>Studio MK</h1>
     <p>보컬 연습 트래커</p>
   </div>
@@ -149,7 +152,7 @@
 <!-- 비밀번호 변경 -->
 <div id="screen-change-pin" class="screen">
   <div class="top-bar">
-    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left" style="color:#444444;"></i></button>
+    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
     <h2>비밀번호 변경</h2>
   </div>
   <div class="change-body">
@@ -177,7 +180,7 @@
 <div id="screen-practice" class="screen">
   <div class="practice-header">
     <div class="student-info-row">
-      <div class="avatar" id="prac-avatar">MK</div>
+      <div class="avatar" id="prac-avatar" style="width:42px;height:42px;font-size:14px;">MK</div>
       <div><div class="student-name" id="prac-name">이름</div></div>
       <span class="status-badge badge-idle" id="status-badge">대기 중</span>
     </div>
@@ -187,19 +190,20 @@
     <div class="timer-display" id="timer-display">00:00:00</div>
   </div>
   <button class="big-btn big-btn-green" id="start-btn" onclick="togglePractice()">
-    <i class="ti ti-player-play" style="color:#ffffff;"></i> 연습 시작
+    ▶ 연습 시작
   </button>
   <div class="card" style="margin-top:12px;">
     <div class="rec-title">
-      <i class="ti ti-disc" style="color:#555555;"></i> 녹음
+      🎵 녹음
       <span class="rec-counter" id="rec-counter">0 / 3</span>
     </div>
     <button class="rec-btn" id="rec-btn" disabled onclick="toggleRecord()">
-      <i class="ti ti-microphone" style="color:#111111;"></i> <span id="rec-label">녹음 시작</span>
+      🎙 <span id="rec-label">녹음 시작</span>
     </button>
     <div class="rec-list" id="rec-list"></div>
   </div>
   <p class="mic-notice" id="mic-notice"></p>
+  <div class="dl-warning" id="dl-warning">⚠️ 녹음 파일을 모두 다운로드한 후 종료할 수 있어요!</div>
   <button class="big-btn big-btn-red" id="end-btn" disabled onclick="endPractice()" style="margin-top:12px;margin-bottom:32px;">
     연습 종료
   </button>
@@ -207,26 +211,28 @@
 
 <!-- 강사 로그인 -->
 <div id="screen-instr-login" class="screen">
-  <div style="text-align:center;margin-top:60px;margin-bottom:40px;">
-    <div class="logo-icon" style="background:var(--color-purple);margin:0 auto 14px;">
-      <i class="ti ti-shield-lock" style="color:#ffffff;font-size:36px;"></i>
+  <div style="text-align:center;margin:60px 0 40px;">
+    <div class="logo-icon" style="background:var(--purple);margin:0 auto 14px;">
+      <i class="ti ti-shield-lock" style="color:#fff;font-size:36px;"></i>
     </div>
-    <h1 style="font-size:24px;font-weight:700;color:#111111;">강사 모드</h1>
-    <p style="font-size:14px;color:#555555;margin-top:4px;">강사 전용 코드를 입력하세요</p>
+    <h1 style="font-size:24px;font-weight:700;color:var(--t1);">강사 모드</h1>
+    <p style="font-size:14px;color:var(--t2);margin-top:4px;">강사 전용 코드를 입력하세요</p>
   </div>
-  <label class="field-label">강사 코드</label>
-  <input class="pin-input" type="password" maxlength="6" inputmode="numeric" id="instr-pin" placeholder="••••••" oninput="onInstrPin()" />
-  <button class="btn-primary" id="instr-login-btn" disabled onclick="instrLogin()">입장하기</button>
-  <div class="error-msg" id="instr-error"></div>
-  <button class="instr-link" onclick="goBack()">← 뒤로</button>
+  <div style="padding:0 24px;">
+    <label class="field-label">강사 코드</label>
+    <input class="pin-input" type="password" maxlength="6" inputmode="numeric" id="instr-pin" placeholder="••••••" oninput="onInstrPin()" />
+    <button class="btn-primary" id="instr-login-btn" disabled onclick="instrLogin()">입장하기</button>
+    <div class="error-msg" id="instr-error"></div>
+    <button class="instr-link" onclick="goBack()">← 뒤로</button>
+  </div>
 </div>
 
 <!-- 강사 대시보드 -->
 <div id="screen-instructor" class="screen">
   <div class="top-bar">
-    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left" style="color:#444444;"></i></button>
+    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
     <h2>강사 대시보드</h2>
-    <button class="icon-btn ml-auto" onclick="navigate('screen-settings')"><i class="ti ti-settings" style="color:#444444;"></i></button>
+    <button class="icon-btn ml-auto" onclick="navigate('screen-settings')"><i class="ti ti-settings"></i></button>
   </div>
   <div class="tab-row">
     <button class="tab-btn active" id="tab-today" onclick="switchTab('today')">오늘</button>
@@ -238,7 +244,7 @@
 <!-- 설정 -->
 <div id="screen-settings" class="screen">
   <div class="top-bar">
-    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left" style="color:#444444;"></i></button>
+    <button class="icon-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i></button>
     <h2>설정</h2>
   </div>
   <div class="settings-card">
@@ -267,64 +273,44 @@
 
 </div>
 <script>
-// ── localStorage 기반 DB ─────────────────────────────
+// ── DB (localStorage) ────────────────────────────────
 const STORAGE_KEY = 'studiomk_db';
-
 function loadDB() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch(e) {}
+  try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch(e) {}
   return { instrPin: '1234', students: {} };
 }
-
 function saveDB() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); } catch(e) {}
 }
-
 const DB = loadDB();
 
-// ── 화면 히스토리 (뒤로가기 가로채기) ─────────────────
+// ── 화면 네비게이션 ──────────────────────────────────
 let screenStack = ['screen-login'];
-
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
-
 function navigate(id) {
   showScreen(id);
   screenStack.push(id);
   history.pushState({ screen: id }, '');
   if (id === 'screen-settings') renderStudentRows();
 }
-
 function goBack() {
-  if (screenStack.length > 1) {
-    screenStack.pop();
-    const prev = screenStack[screenStack.length - 1];
-    showScreen(prev);
-    history.pushState({ screen: prev }, '');
-  } else {
-    showScreen('screen-login');
-  }
+  if (screenStack.length > 1) { screenStack.pop(); }
+  const prev = screenStack[screenStack.length - 1] || 'screen-login';
+  showScreen(prev);
+  history.pushState({ screen: prev }, '');
 }
-
-window.addEventListener('popstate', (e) => {
-  if (screenStack.length > 1) {
-    screenStack.pop();
-    const prev = screenStack[screenStack.length - 1];
-    showScreen(prev);
-  } else {
-    showScreen('screen-login');
-    history.pushState({ screen: 'screen-login' }, '');
-  }
+window.addEventListener('popstate', () => {
+  if (screenStack.length > 1) screenStack.pop();
+  const prev = screenStack[screenStack.length - 1] || 'screen-login';
+  showScreen(prev);
 });
-
 history.pushState({ screen: 'screen-login' }, '');
 
-// ── 학생 로그인 ──────────────────────────────────────
+// ── 상태 변수 ────────────────────────────────────────
 let currentStudent = null;
 let practicing = false;
 let timerInterval = null;
@@ -332,13 +318,14 @@ let seconds = 0;
 let recCount = 0;
 let mediaRecorder = null;
 let audioChunks = [];
+// recordedBlobs: { blob, url, name, downloaded }
 let recordedBlobs = [];
 
+// ── 학생 로그인 ──────────────────────────────────────
 function onStudentPin() {
   document.getElementById('student-login-btn').disabled = !document.getElementById('student-pin').value.length;
   document.getElementById('student-error').textContent = '';
 }
-
 function studentLogin() {
   const pin = document.getElementById('student-pin').value;
   const found = Object.entries(DB.students).find(([, d]) => d.pin === pin);
@@ -364,7 +351,6 @@ function onChangePinInput() {
   document.getElementById('change-pin-error').textContent = '';
   document.getElementById('change-pin-ok').textContent = '';
 }
-
 function submitChangePin() {
   const cur = document.getElementById('cur-pin').value;
   const n1 = document.getElementById('new-pin').value;
@@ -375,13 +361,13 @@ function submitChangePin() {
   if (n1 === cur) { document.getElementById('change-pin-error').textContent = '현재 비밀번호와 같은 번호예요.'; return; }
   DB.students[found[0]].pin = n1;
   saveDB();
-  ['cur-pin', 'new-pin', 'new-pin2'].forEach(id => document.getElementById(id).value = '');
+  ['cur-pin','new-pin','new-pin2'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('change-pin-btn').disabled = true;
   document.getElementById('change-pin-ok').textContent = '비밀번호가 변경됐어요 ✓';
-  setTimeout(() => { goBack(); }, 1500);
+  setTimeout(() => goBack(), 1500);
 }
 
-// ── 연습 ─────────────────────────────────────────────
+// ── 연습 초기화 ──────────────────────────────────────
 function initPractice() {
   seconds = 0; recCount = 0; recordedBlobs = [];
   if (timerInterval) clearInterval(timerInterval);
@@ -396,29 +382,32 @@ function initPractice() {
   document.getElementById('rec-btn').className = 'rec-btn';
   document.getElementById('end-btn').disabled = true;
   document.getElementById('start-btn').className = 'big-btn big-btn-green';
-  document.getElementById('start-btn').innerHTML = '<i class="ti ti-player-play" style="color:#ffffff;"></i> 연습 시작';
+  document.getElementById('start-btn').textContent = '▶ 연습 시작';
   document.getElementById('status-badge').textContent = '대기 중';
   document.getElementById('status-badge').className = 'status-badge badge-idle';
   document.getElementById('rec-label').textContent = '녹음 시작';
   document.getElementById('mic-notice').textContent = '';
+  document.getElementById('dl-warning').style.display = 'none';
   practicing = false;
+  mediaRecorder = null;
 }
 
+// ── 연습 시작/일시정지 ───────────────────────────────
 function togglePractice() {
   if (!practicing) {
     practicing = true;
     timerInterval = setInterval(() => {
       seconds++;
-      const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
-      const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-      const s = String(seconds % 60).padStart(2, '0');
+      const h = String(Math.floor(seconds/3600)).padStart(2,'0');
+      const m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+      const s = String(seconds%60).padStart(2,'0');
       document.getElementById('timer-display').textContent = `${h}:${m}:${s}`;
     }, 1000);
     document.getElementById('timer-display').classList.add('running');
     document.getElementById('status-badge').textContent = '연습 중';
     document.getElementById('status-badge').className = 'status-badge badge-on';
     document.getElementById('start-btn').className = 'big-btn big-btn-pause';
-    document.getElementById('start-btn').innerHTML = '<i class="ti ti-player-pause" style="color:var(--color-red);"></i> 일시정지';
+    document.getElementById('start-btn').textContent = '⏸ 일시정지';
     if (recCount < 3) document.getElementById('rec-btn').disabled = false;
   } else {
     practicing = false;
@@ -427,40 +416,49 @@ function togglePractice() {
     document.getElementById('status-badge').textContent = '일시정지';
     document.getElementById('status-badge').className = 'status-badge badge-idle';
     document.getElementById('start-btn').className = 'big-btn big-btn-green';
-    document.getElementById('start-btn').innerHTML = '<i class="ti ti-player-play" style="color:#ffffff;"></i> 다시 시작';
+    document.getElementById('start-btn').textContent = '▶ 다시 시작';
     document.getElementById('rec-btn').disabled = true;
   }
 }
 
+// ── 녹음 ─────────────────────────────────────────────
 async function toggleRecord() {
   const btn = document.getElementById('rec-btn');
   const label = document.getElementById('rec-label');
+
   if (!mediaRecorder || mediaRecorder.state === 'inactive') {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       audioChunks = [];
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
-      mediaRecorder = new MediaRecorder(stream, { mimeType });
-      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+      // iOS Safari는 audio/mp4, 나머지는 audio/webm
+      let mimeType = '';
+      if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) mimeType = 'audio/webm;codecs=opus';
+      else if (MediaRecorder.isTypeSupported('audio/webm')) mimeType = 'audio/webm';
+      else if (MediaRecorder.isTypeSupported('audio/mp4')) mimeType = 'audio/mp4';
+      else mimeType = '';
+
+      mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
       mediaRecorder.onstop = () => {
-        const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType });
+        const usedMime = mediaRecorder.mimeType || 'audio/webm';
+        const blob = new Blob(audioChunks, { type: usedMime });
         const url = URL.createObjectURL(blob);
-        const ext = mediaRecorder.mimeType.includes('webm') ? 'webm' : 'm4a';
-        const today = new Date().toISOString().slice(0, 10);
+        const ext = usedMime.includes('mp4') ? 'm4a' : 'webm';
+        const today = new Date().toISOString().slice(0,10);
         const fileName = `${currentStudent.name}_연습녹음${recCount}_${today}.${ext}`;
-        recordedBlobs.push({ blob, url, name: fileName });
+        recordedBlobs.push({ blob, url, name: fileName, downloaded: false });
         stream.getTracks().forEach(t => t.stop());
-        addRecItem(recCount, url, fileName);
+        addRecItem(recCount, url, fileName, recordedBlobs.length - 1);
         document.getElementById('mic-notice').textContent = '';
       };
-      mediaRecorder.start();
+      mediaRecorder.start(100); // 100ms 간격으로 chunk
       btn.className = 'rec-btn recording';
       label.textContent = '녹음 중 ● (완료하려면 다시 누르기)';
       document.getElementById('mic-notice').textContent = '🎙 마이크가 활성화되어 있어요';
-    } catch (e) {
+    } catch(e) {
       document.getElementById('mic-notice').textContent = '마이크 권한이 필요해요. 브라우저에서 허용해주세요.';
     }
-  } else {
+  } else if (mediaRecorder.state === 'recording') {
     recCount++;
     mediaRecorder.stop();
     btn.className = 'rec-btn';
@@ -472,22 +470,20 @@ async function toggleRecord() {
       btn.disabled = true;
       document.getElementById('end-btn').disabled = false;
     }
+    mediaRecorder = null;
   }
 }
 
-function addRecItem(num, url, fileName) {
+function addRecItem(num, url, fileName, blobIdx) {
   const list = document.getElementById('rec-list');
   const item = document.createElement('div');
   item.className = 'rec-item';
+  item.id = `rec-item-${num}`;
   item.innerHTML = `
-    <div class="rec-item-top"><i class="ti ti-check" style="color:var(--color-green-dark);"></i> 연습 녹음 ${num}</div>
+    <div class="rec-item-top">✅ 연습 녹음 ${num}</div>
     <div class="rec-item-actions">
-      <button class="rec-play-btn" id="playbtn-${num}" onclick="togglePlay(${num})">
-        <i class="ti ti-player-play" style="color:var(--color-green-dark);"></i> 재생
-      </button>
-      <button class="rec-dl-btn" onclick="downloadRec(${num})">
-        <i class="ti ti-download" style="color:#ffffff;"></i> 다운로드
-      </button>
+      <button class="rec-play-btn" id="playbtn-${num}" onclick="togglePlay(${num})">▶ 재생</button>
+      <button class="rec-dl-btn" id="dlbtn-${num}" onclick="downloadRec(${blobIdx}, ${num})">⬇ 다운로드</button>
     </div>
     <audio id="audio-${num}" src="${url}" onended="resetPlayBtn(${num})"></audio>`;
   list.appendChild(item);
@@ -498,40 +494,83 @@ function togglePlay(num) {
   const btn = document.getElementById('playbtn-' + num);
   if (audio.paused) {
     document.querySelectorAll('audio').forEach(a => { a.pause(); a.currentTime = 0; });
-    document.querySelectorAll('[id^="playbtn-"]').forEach(b => {
-      b.innerHTML = '<i class="ti ti-player-play" style="color:var(--color-green-dark);"></i> 재생';
-    });
+    document.querySelectorAll('[id^="playbtn-"]').forEach(b => { b.textContent = '▶ 재생'; });
     audio.play();
-    btn.innerHTML = '<i class="ti ti-player-pause" style="color:var(--color-green-dark);"></i> 정지';
+    btn.textContent = '⏸ 정지';
   } else {
     audio.pause(); audio.currentTime = 0;
-    btn.innerHTML = '<i class="ti ti-player-play" style="color:var(--color-green-dark);"></i> 재생';
+    btn.textContent = '▶ 재생';
+  }
+}
+function resetPlayBtn(num) {
+  const b = document.getElementById('playbtn-' + num);
+  if (b) b.textContent = '▶ 재생';
+}
+
+// ── 다운로드 (iOS/Android 대응) ──────────────────────
+function downloadRec(blobIdx, num) {
+  const rec = recordedBlobs[blobIdx];
+  if (!rec) return;
+
+  // 방법 1: fetch + blob (가장 호환성 높음)
+  try {
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = rec.url;
+    a.download = rec.name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      document.body.removeChild(a);
+    }, 300);
+  } catch(e) {
+    // 방법 2: 새 탭에서 열기 (iOS Safari 폴백)
+    window.open(rec.url, '_blank');
+  }
+
+  // 다운로드 완료 표시
+  rec.downloaded = true;
+  const dlBtn = document.getElementById('dlbtn-' + num);
+  if (dlBtn) {
+    dlBtn.textContent = '✓ 완료';
+    dlBtn.classList.add('downloaded');
+    dlBtn.disabled = true;
+  }
+  checkAllDownloaded();
+}
+
+function checkAllDownloaded() {
+  if (recordedBlobs.length < 3) return;
+  const allDone = recordedBlobs.every(r => r.downloaded);
+  const warning = document.getElementById('dl-warning');
+  if (allDone) {
+    warning.style.display = 'none';
   }
 }
 
-function resetPlayBtn(num) {
-  const btn = document.getElementById('playbtn-' + num);
-  if (btn) btn.innerHTML = '<i class="ti ti-player-play" style="color:var(--color-green-dark);"></i> 재생';
-}
-
-function downloadRec(num) {
-  const rec = recordedBlobs[num - 1];
-  if (!rec) return;
-  const a = document.createElement('a');
-  a.href = rec.url; a.download = rec.name; a.click();
-}
-
+// ── 연습 종료 ────────────────────────────────────────
 function endPractice() {
+  // 다운로드 안 된 파일 체크
+  const notDownloaded = recordedBlobs.filter(r => !r.downloaded);
+  if (notDownloaded.length > 0) {
+    const warning = document.getElementById('dl-warning');
+    warning.style.display = 'block';
+    warning.textContent = `⚠️ 녹음 파일 ${notDownloaded.length}개를 아직 다운로드하지 않았어요. 다운로드 후 종료해주세요!`;
+    warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return; // 홈으로 나가지 않음
+  }
+
+  // 모두 다운로드 완료 → 기록 저장 후 홈으로
   clearInterval(timerInterval);
-  const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
-  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-  const s = String(seconds % 60).padStart(2, '0');
+  const h = String(Math.floor(seconds/3600)).padStart(2,'0');
+  const m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+  const s = String(seconds%60).padStart(2,'0');
   const duration = `${h}:${m}:${s}`;
-  const today = new Date().toISOString().slice(0, 10);
-  if (!DB.students[currentStudent.name]) return;
-  DB.students[currentStudent.name].sessions.unshift({ date: today, duration, recs: recCount });
-  saveDB();
-  alert(`연습 완료! ✓\n총 연습 시간: ${duration}\n\n녹음 파일 ${recCount}개를 다운로드해서 강사님께 전송해주세요!`);
+  const today = new Date().toISOString().slice(0,10);
+  if (DB.students[currentStudent.name]) {
+    DB.students[currentStudent.name].sessions.unshift({ date: today, duration, recs: recCount });
+    saveDB();
+  }
   screenStack = ['screen-login'];
   showScreen('screen-login');
   history.pushState({ screen: 'screen-login' }, '');
@@ -542,7 +581,6 @@ function onInstrPin() {
   document.getElementById('instr-login-btn').disabled = !document.getElementById('instr-pin').value.length;
   document.getElementById('instr-error').textContent = '';
 }
-
 function instrLogin() {
   const pin = document.getElementById('instr-pin').value;
   if (pin !== DB.instrPin) {
@@ -557,27 +595,27 @@ function instrLogin() {
   navigate('screen-instructor');
 }
 
+// ── 대시보드 ─────────────────────────────────────────
 function switchTab(tab) {
-  document.getElementById('tab-today').className = 'tab-btn' + (tab === 'today' ? ' active' : '');
-  document.getElementById('tab-all').className = 'tab-btn' + (tab === 'all' ? ' active' : '');
+  document.getElementById('tab-today').className = 'tab-btn' + (tab==='today'?' active':'');
+  document.getElementById('tab-all').className = 'tab-btn' + (tab==='all'?' active':'');
   renderDashboard(tab);
 }
-
 function renderDashboard(tab) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0,10);
   const list = document.getElementById('instr-list');
   list.innerHTML = '';
   const entries = Object.entries(DB.students);
   if (!entries.length) {
-    list.innerHTML = '<div style="padding:32px 0;text-align:center;font-size:14px;color:#999999;">등록된 학생이 없어요<br><span style="font-size:12px;">설정에서 학생을 추가해주세요</span></div>';
+    list.innerHTML = '<div style="padding:32px 0;text-align:center;font-size:14px;color:var(--t3);">등록된 학생이 없어요<br><span style="font-size:12px;">설정에서 학생을 추가해주세요</span></div>';
     return;
   }
   entries.forEach(([name, data]) => {
-    const sessions = tab === 'today' ? data.sessions.filter(s => s.date === today) : data.sessions;
+    const sessions = tab==='today' ? data.sessions.filter(s=>s.date===today) : data.sessions;
     if (!sessions.length) {
       const card = document.createElement('div');
       card.className = 'd-card';
-      card.innerHTML = `<div class="d-card-header"><div class="avatar" style="width:36px;height:36px;font-size:12px;">${data.initials}</div><div><div class="student-name">${name}</div></div></div><p style="font-size:13px;color:#999999;">${tab === 'today' ? '오늘 연습 기록 없음' : '기록 없음'}</p>`;
+      card.innerHTML = `<div class="d-card-header"><div class="avatar" style="width:36px;height:36px;font-size:12px;">${data.initials}</div><div><div class="student-name">${name}</div></div></div><p style="font-size:13px;color:var(--t3);">${tab==='today'?'오늘 연습 기록 없음':'기록 없음'}</p>`;
       list.appendChild(card);
       return;
     }
@@ -587,7 +625,7 @@ function renderDashboard(tab) {
       card.innerHTML = `
         <div class="d-card-header">
           <div class="avatar" style="width:36px;height:36px;font-size:12px;">${data.initials}</div>
-          <div><div class="student-name">${name}</div><div style="font-size:11px;color:#999999;margin-top:2px;">${sess.date}</div></div>
+          <div><div class="student-name">${name}</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">${sess.date}</div></div>
         </div>
         <div class="d-stats">
           <div class="stat-box"><div class="stat-label">연습 시간</div><div class="stat-val">${sess.duration}</div></div>
@@ -600,13 +638,12 @@ function renderDashboard(tab) {
 
 // ── 설정 ─────────────────────────────────────────────
 function getInitials(name) { return name.length >= 3 ? name.slice(1) : name.slice(-2); }
-
 function renderStudentRows() {
   const container = document.getElementById('student-rows');
   container.innerHTML = '';
   const entries = Object.entries(DB.students);
   if (!entries.length) {
-    container.innerHTML = '<p style="font-size:13px;color:#999999;padding:4px 0 10px;">등록된 학생 없음</p>';
+    container.innerHTML = '<p style="font-size:13px;color:var(--t3);padding:4px 0 10px;">등록된 학생 없음</p>';
     return;
   }
   entries.forEach(([name, data]) => {
@@ -619,11 +656,10 @@ function renderStudentRows() {
       </div>
       <input class="s-pin-input" type="number" placeholder="새 PIN" id="row-pin-${name}" />
       <button class="s-save-btn" onclick="saveStudentPin('${name}')">저장</button>
-      <button class="s-del-btn" onclick="deleteStudent('${name}')"><i class="ti ti-trash" style="color:var(--color-red-dark);"></i></button>`;
+      <button class="s-del-btn" onclick="deleteStudent('${name}')">🗑</button>`;
     container.appendChild(row);
   });
 }
-
 function saveStudentPin(name) {
   const input = document.getElementById('row-pin-' + name);
   const val = input.value.trim();
@@ -633,7 +669,6 @@ function saveStudentPin(name) {
   input.value = '';
   showSaveOk('student-save-ok', `${name} 비밀번호 초기화됨 ✓`);
 }
-
 function deleteStudent(name) {
   if (!confirm(`${name} 학생을 삭제할까요?\n연습 기록도 모두 사라져요.`)) return;
   delete DB.students[name];
@@ -641,14 +676,12 @@ function deleteStudent(name) {
   renderStudentRows();
   showSaveOk('student-save-ok', `${name} 삭제됨`);
 }
-
 function onAddInput() {
   const name = document.getElementById('add-name').value.trim();
   const pin = document.getElementById('add-pin-field').value.trim();
   document.getElementById('add-btn').disabled = !(name && pin);
   document.getElementById('add-error').textContent = '';
 }
-
 function addStudent() {
   const name = document.getElementById('add-name').value.trim();
   const pin = document.getElementById('add-pin-field').value.trim();
@@ -661,7 +694,6 @@ function addStudent() {
   renderStudentRows();
   showSaveOk('student-save-ok', `${name} 추가됨 ✓`);
 }
-
 function saveInstrPin() {
   const val = document.getElementById('new-instr-pin').value.trim();
   if (!val) return;
@@ -670,7 +702,6 @@ function saveInstrPin() {
   document.getElementById('new-instr-pin').value = '';
   showSaveOk('instr-save-ok', '강사 코드 저장됨 ✓');
 }
-
 function showSaveOk(id, msg) {
   const el = document.getElementById(id);
   el.textContent = msg;
